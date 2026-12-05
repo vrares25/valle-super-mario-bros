@@ -95,6 +95,7 @@
     <ClInclude Include="src\Preferences.h" />
     <ClInclude Include="src\Profile.h" />
     <ClInclude Include="src\ProfileManager.h" />
+    <ClInclude Include="src\TextLine.h" />
     <ClInclude Include="src\TileMap.h" />
   </ItemGroup>
   <ItemGroup>

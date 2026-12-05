@@ -1,11 +1,24 @@
 #pragma once
 
+#include <cmath>
 #include <utility>
 #include <vector>
 
+#include "Entity.h"
 #include "IGameContext.h"
+#include "PhysicsConfig.h"
 #include "Points.h"
 #include "TileMap.h"
+
+// Updates the entity at the real fixed step for the given time.
+inline void StepEntityFor(valle::Entity& entity, float seconds, valle::IGameContext& context)
+{
+	const long steps = std::lround(seconds / valle::PhysicsConfig::StepDuration);
+	for (long step = 0; step < steps; ++step)
+	{
+		entity.Update(valle::PhysicsConfig::StepDuration, context);
+	}
+}
 
 // Records what an entity reports, so entity behaviour can be tested without a whole Game.
 class FakeGameContext : public valle::IGameContext

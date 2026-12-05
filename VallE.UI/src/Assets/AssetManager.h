@@ -24,7 +24,6 @@ public:
 
 	// Loaded once; the reference stays valid as long as the asset manager. Throws when the file is missing.
 	const sf::Font& GetFont(const std::string& relativePath);
-	// The font of the menus and the HUD.
 	const sf::Font& GetMenuFont();
 
 private:

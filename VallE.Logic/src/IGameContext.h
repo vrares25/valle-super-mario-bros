@@ -20,7 +20,6 @@ namespace valle
 		virtual void ReportPlayerJumped() = 0;
 		// The player's head hit this cell from below.
 		virtual void ReportCeilingBump(TileCell cell) = 0;
-		// The player touched the flagpole.
 		virtual void ReportGoalReached() = 0;
 
 		// Points at a world position (in tiles), added to the score.

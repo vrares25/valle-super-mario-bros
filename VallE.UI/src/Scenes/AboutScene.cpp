@@ -6,7 +6,6 @@ namespace
 {
 	constexpr float TextTop = 300.f;
 	constexpr float LineSpacing = 38.f;
-	// Below the text.
 	constexpr float BackRowTop = 760.f;
 	constexpr unsigned int TextSize = 24;
 

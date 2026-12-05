@@ -70,11 +70,9 @@ namespace valle
 		// IGameContext, public so the tests can drive the stomp chain directly. Points::StompedEnemy, doubled for
 		// every stomp since the player last stood on the ground.
 		void ReportEnemyStomped(EEntityType enemyType, float x, float y) override;
-		// Number of fixed steps simulated since the game was created.
 		std::uint64_t GetStepCount() const;
 
 	private:
-		// IGameContext
 		const TileMap& GetTileMap() const override;
 		void ReportPlayerJumped() override;
 		void ReportCeilingBump(TileCell cell) override;

@@ -12,9 +12,7 @@ namespace valle
 	public:
 		virtual ~ILevel() = default;
 
-		// Number of columns.
 		virtual int GetWidth() const = 0;
-		// Number of rows.
 		virtual int GetHeight() const = 0;
 		// Returns ETileType::Empty for any cell outside the level, so callers do not need to check bounds.
 		virtual ETileType GetTile(int column, int row) const = 0;

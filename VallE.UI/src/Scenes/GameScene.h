@@ -40,7 +40,6 @@ public:
 	void OnCovered() override;
 
 private:
-	// IGameObserver
 	void OnStatusChanged(valle::EGameStatus newStatus) override;
 	void OnLevelStarted() override;
 

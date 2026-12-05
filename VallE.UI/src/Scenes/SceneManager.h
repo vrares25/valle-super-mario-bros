@@ -14,7 +14,6 @@ class SceneManager
 public:
 	void Push(std::unique_ptr<IScene> scene);
 	void Pop();
-	// Pop followed by Push.
 	void ReplaceTop(std::unique_ptr<IScene> scene);
 	// Removes every scene, then pushes this one (e.g. back to the main menu from the pause overlay).
 	void ResetTo(std::unique_ptr<IScene> scene);

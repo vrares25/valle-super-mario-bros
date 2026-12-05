@@ -7,6 +7,7 @@
 #include <vector>
 
 #include "LevelLegend.h"
+#include "TextLine.h"
 
 namespace valle
 {
@@ -26,14 +27,9 @@ namespace valle
 			std::istringstream stream(text);
 			std::string line;
 			int number = 0;
-			while (std::getline(stream, line))
+			while (ReadTextLine(stream, line))
 			{
 				++number;
-				// Files saved on Windows end their lines with \r\n.
-				if (!line.empty() && line.back() == '\r')
-				{
-					line.pop_back();
-				}
 				lines.push_back({number, line});
 			}
 			return lines;

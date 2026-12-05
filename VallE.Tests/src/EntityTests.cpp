@@ -42,11 +42,7 @@ namespace
 
 		void StepFor(valle::Entity& entity, float seconds)
 		{
-			const long steps = std::lround(seconds / Step);
-			for (long step = 0; step < steps; ++step)
-			{
-				entity.Update(Step, context);
-			}
+			StepEntityFor(entity, seconds, context);
 		}
 
 		FakeGameContext context;
@@ -458,17 +454,11 @@ TEST(EntityOpenGroundTest, AFireballThatHitsNothingDisappearsAfterItsLifetime)
 {
 	FakeGameContext openGround = MakeOpenGround();
 	valle::Fireball fireball(4, 4.f, 12.f, valle::EDirection::Right);
-	const auto stepFor = [&](float seconds) {
-		for (long step = 0; step < std::lround(seconds / Step); ++step)
-		{
-			fireball.Update(Step, openGround);
-		}
-	};
 
-	stepFor(PhysicsConfig::FireballLifetime - 0.1f);
+	StepEntityFor(fireball, PhysicsConfig::FireballLifetime - 0.1f, openGround);
 	EXPECT_FALSE(fireball.IsMarkedForRemoval());
 
-	stepFor(0.2f);
+	StepEntityFor(fireball, 0.2f, openGround);
 	EXPECT_TRUE(fireball.IsMarkedForRemoval());
 }
 

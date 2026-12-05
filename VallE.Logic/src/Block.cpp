@@ -37,7 +37,6 @@ namespace valle
 
 		if (m_contents == EEntityType::Coin)
 		{
-			// The coin pops out above the block.
 			context.ReportCoinCollected(GetX(), GetY() - 1.f);
 		}
 		else if (m_contents)

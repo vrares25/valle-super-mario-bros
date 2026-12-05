@@ -6,6 +6,8 @@
 #include <stdexcept>
 #include <system_error>
 
+#include "TextLine.h"
+
 namespace valle
 {
 	KeyValueFile KeyValueFile::Load(const std::filesystem::path& path)
@@ -13,13 +15,8 @@ namespace valle
 		KeyValueFile file;
 		std::ifstream stream(path);
 		std::string line;
-		while (std::getline(stream, line))
+		while (ReadTextLine(stream, line))
 		{
-			// Files saved on Windows end their lines with \r\n.
-			if (!line.empty() && line.back() == '\r')
-			{
-				line.pop_back();
-			}
 			const std::size_t equalsSign = line.find('=');
 			if (equalsSign == std::string::npos || equalsSign == 0)
 			{

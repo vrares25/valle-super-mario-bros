@@ -53,11 +53,7 @@ namespace
 
 		void StepFor(float seconds)
 		{
-			const long steps = std::lround(seconds / Step);
-			for (long step = 0; step < steps; ++step)
-			{
-				player.Update(Step, context);
-			}
+			StepEntityFor(player, seconds, context);
 		}
 
 		// Lets the player drop the last fraction of a tile onto the ground.

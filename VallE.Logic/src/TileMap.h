@@ -24,7 +24,6 @@ namespace valle
 	class TileMap
 	{
 	public:
-		// A map of the given size where every cell is empty.
 		TileMap(int width, int height);
 
 		int GetWidth() const;
@@ -35,7 +34,6 @@ namespace valle
 		// Cells outside the map are ignored.
 		void SetTile(TileCell cell, ETileType tileType);
 
-		// Id of the block entity that occupies the cell, if any.
 		std::optional<int> GetBlockAt(TileCell cell) const;
 		void SetBlock(TileCell cell, int entityId);
 		void ClearBlock(TileCell cell);

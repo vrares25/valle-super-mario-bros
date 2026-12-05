@@ -19,7 +19,6 @@ namespace valle
 	public:
 		virtual ~IPlayer() = default;
 
-		// The same object seen as an entity: position, size, facing.
 		virtual const IEntity& AsEntity() const = 0;
 
 		virtual EPlayerForm GetForm() const = 0;

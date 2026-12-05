@@ -20,7 +20,6 @@ namespace valle
 		virtual std::size_t GetLevelCount() const = 0;
 		// The name= line of the level file.
 		virtual const std::string& GetLevelName(std::size_t index) const = 0;
-		// Ready to pass to IGame::Produce.
 		virtual const std::string& GetLevelPath(std::size_t index) const = 0;
 	};
 } // namespace valle

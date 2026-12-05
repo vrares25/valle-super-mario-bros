@@ -43,7 +43,6 @@ namespace
 
 	void DrawGoomba(sf::RenderTarget& target, const valle::IEntity& goomba, sf::Vector2f position, sf::Vector2f size)
 	{
-		// A stomped Goomba is drawn flat on the ground.
 		if (goomba.GetState() == valle::EEntityState::Stomped)
 		{
 			const float flatHeight = size.y * 0.35f;

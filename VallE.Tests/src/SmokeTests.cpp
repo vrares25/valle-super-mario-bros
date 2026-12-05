@@ -6,7 +6,6 @@
 
 namespace
 {
-	// Interfata folosita doar ca sa verificam ca GoogleMock poate genera mock-uri.
 	class INotificationReceiver
 	{
 	public:

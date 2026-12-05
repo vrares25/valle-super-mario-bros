@@ -21,9 +21,7 @@ namespace valle
 		void KnockOut(IGameContext& context);
 		// Stomped or knocked out: scenery that no longer interacts.
 		bool IsDefeated() const;
-		// Landing on it bounces the player.
 		virtual bool CanBeStomped() const;
-		// Touching it from the side hurts the player.
 		virtual bool IsHarmful() const;
 
 	protected:
